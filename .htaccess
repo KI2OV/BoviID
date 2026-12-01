@@ -1,0 +1,13 @@
+# BoviID — subfolder deployment (/bovi/)
+# No "Options" directive: some shared hosts return 500 when AllowOverride is limited.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Never expose source classes, SQL files or the docker definition folder over HTTP.
+    RewriteRule ^(src|db|docker|tests)/ - [F,L]
+    RewriteRule ^\.git/ - [F,L]
+</IfModule>
+
+<FilesMatch "^(config\.php|config\.example\.php|\.env(\.example)?|Dockerfile|docker-compose\.yml|\.dockerignore|\.gitattributes|.*\.sql|.*\.md|.*\.xlsx)$">
+    Require all denied
+</FilesMatch>

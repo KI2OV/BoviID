@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "target": "milk_kg at a control test",
+  "formula": "milk = b0 + b1*ln(prev_milk) + b2*(dim/100) + b3*(dim/100)^2 [+ b4*(dim/100)^3] + b5*(gap/30)",
+  "features": [
+    "1",
+    "ln_prev_milk",
+    "dim_100",
+    "dim_100_sq",
+    "gap_30"
+  ],
+  "coefficients": [
+    -33.546468,
+    20.78017,
+    -6.792681,
+    1.282261,
+    -1.191584
+  ],
+  "clip": {
+    "min": 3.0,
+    "max": 45.0
+  },
+  "fallback_gap_days": 30,
+  "trained_on": {
+    "tests": 16840,
+    "animals": 928,
+    "period": [
+      "2022-06-14",
+      "2026-10-15"
+    ],
+    "cutoff": "2026-01-01"
+  },
+  "metrics": {
+    "mae": 2.47,
+    "mape": 10.4,
+    "rmse": 3.16,
+    "baseline_prev_mae": 2.9,
+    "baseline_prev_mape": 11.9
+  },
+  "note": "Одношаговый прогноз следующей контрольной дойки по предыдущей; считается локально в PHP."
+}

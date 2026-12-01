@@ -1,0 +1,55 @@
+{
+  "as_of": { "fallback": "latest_data_day" },
+  "sections": [
+    {
+      "code": "MASTITIS_SCC",
+      "enabled": true,
+      "title": "Проверить по клеткам",
+      "analytics_code": "MASTITIS_SCC_RISK",
+      "confirmed": false,
+      "note": "Порог 400 тыс./мл — ориентир, подтверждает ветврач. Это сигнал, а не диагноз."
+    },
+    {
+      "code": "LOW_MILK",
+      "enabled": true,
+      "title": "Удой ниже стада",
+      "analytics_code": "LOW_MILK_FOR_DIM",
+      "confirmed": false,
+      "note": "Сравнение с коровами на том же сроке лактации; порог подтверждает зоотехник."
+    },
+    {
+      "code": "ULTRASOUND",
+      "enabled": true,
+      "title": "Пора на УЗИ",
+      "check_after_days": 35,
+      "overdue_after_days": 60,
+      "confirmed": false,
+      "note": "Срок проверки 35 дней не подтверждён ветврачом."
+    },
+    {
+      "code": "EXPECTED_CALVING",
+      "enabled": true,
+      "title": "Ожидаемые отёлы",
+      "gestation_days": 285,
+      "horizon_days": 30,
+      "confirmed": false,
+      "note": "285 дней стельности — ориентир, точный срок подтверждает зоотехник."
+    },
+    {
+      "code": "VACCINATION",
+      "enabled": true,
+      "title": "Вакцинации и исследования",
+      "horizon_days": 30,
+      "confirmed": false,
+      "note": "Интервалы 365 дней не подтверждены ветврачом.",
+      "intervals": [
+        { "match": "ящур", "days": 365 },
+        { "match": "бруцелл", "days": 365 },
+        { "match": "туберкулин", "days": 365 },
+        { "match": "сибирск", "days": 365 },
+        { "match": "ирт", "days": 365 },
+        { "match": "лейкоз", "days": 365 }
+      ]
+    }
+  ]
+}

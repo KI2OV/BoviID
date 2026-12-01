@@ -1,0 +1,5 @@
+# Vendored third-party files must stay byte-identical on every checkout.
+lib/*.js -text
+
+# Shell scripts must keep LF endings inside the container image.
+*.sh text eol=lf

@@ -1,0 +1,24 @@
+{
+  "as_of": { "source": "latest_herd_test_day", "min_tests": 20 },
+  "rules": [
+    {
+      "code": "MASTITIS_SCC_RISK",
+      "enabled": true,
+      "title": "Клеточный показатель выше порога",
+      "lookback_days": 45,
+      "scc_threshold": 400,
+      "op": ">",
+      "label": "Повод проверить корову, не диагноз; порог подтверждает ветврач."
+    },
+    {
+      "code": "LOW_MILK_FOR_DIM",
+      "enabled": true,
+      "title": "Удой заметно ниже среднего по группе дней лактации (DIM)",
+      "lookback_days": 45,
+      "dim_buckets": [[0, 30], [31, 60], [61, 90], [91, 150], [151, 210], [211, 305], [306, null]],
+      "min_bucket_size": 5,
+      "min_drop_pct": 25,
+      "label": "Повод проверить рацион и состояние коровы; порог подтверждает зоотехник."
+    }
+  ]
+}

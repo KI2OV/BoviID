@@ -1,0 +1,15 @@
+# Nothing secret or bulky should end up in the evaluation image.
+.git
+.github
+.env
+.env.example
+config.php
+data/
+uploads/
+*.xlsx
+*.xls
+*.log
+.vscode
+.idea
+docker-compose.yml
+tests/

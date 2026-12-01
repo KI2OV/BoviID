@@ -1,0 +1,18 @@
+# Local configuration (never committed)
+config.php
+.env
+
+# Source data and uploads
+*.xlsx
+*.xls
+data/
+uploads/
+
+# Local tooling
+.vscode/
+.idea/
+*.log
+
+# Python
+__pycache__/
+*.pyc

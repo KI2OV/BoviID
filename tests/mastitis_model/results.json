@@ -1,0 +1,46 @@
+{
+  "data": {
+    "tests_with_scc": 17168,
+    "train": 8515,
+    "train_positive_rate": 0.0438,
+    "validation": 7731,
+    "validation_positive_rate": 0.0411,
+    "mastitis_records_matched": 611,
+    "mastitis_records_total": 643
+  },
+  "rule_scc_gt_400": {
+    "flagged": 807,
+    "positives": 99,
+    "precision": 0.1227
+  },
+  "comparison_set_size": 807,
+  "models": {
+    "logistic": {
+      "params": {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "cv_auc_train": 0.6495
+      },
+      "auc": 0.6857,
+      "average_precision": 0.1468,
+      "top_k_positives": 96,
+      "better_than_rule": false
+    },
+    "hist_gradient_boosting": {
+      "params": {},
+      "auc": 0.6782,
+      "average_precision": 0.222,
+      "top_k_positives": 96,
+      "better_than_rule": false
+    },
+    "random_forest": {
+      "params": {},
+      "auc": 0.6922,
+      "average_precision": 0.2304,
+      "top_k_positives": 98,
+      "better_than_rule": false
+    }
+  },
+  "leakage_note": "With the animal's CURRENT group_id as a feature the logistic model reached 115 positives, but the current group is not known at a past test date. Without it: see models above.",
+  "decision": "Keep the rule (SCC > 400). No model is accepted: none exceeds the rule's 99 positives."
+}

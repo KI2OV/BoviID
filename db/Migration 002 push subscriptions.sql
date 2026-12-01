@@ -1,0 +1,21 @@
+CREATE TABLE push_subscriptions (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  farm_id INT UNSIGNED NOT NULL,
+  user_id INT UNSIGNED NOT NULL,
+  endpoint VARCHAR(2048) NOT NULL,
+  endpoint_hash CHAR(64) NOT NULL,
+  p256dh_key VARCHAR(200) NOT NULL,
+  auth_key VARCHAR(100) NOT NULL,
+  content_encoding VARCHAR(30) NOT NULL DEFAULT 'aes128gcm',
+  user_agent VARCHAR(500) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  last_success_at TIMESTAMP NULL,
+  last_failure_at TIMESTAMP NULL,
+  failure_count INT UNSIGNED NOT NULL DEFAULT 0,
+  revoked_at TIMESTAMP NULL,
+  UNIQUE KEY uq_push_user_endpoint (farm_id, user_id, endpoint_hash),
+  KEY idx_push_active (farm_id, user_id, revoked_at),
+  FOREIGN KEY (farm_id) REFERENCES farms(id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

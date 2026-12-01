@@ -1,0 +1,52 @@
+# BoviID local evaluation stack: web + MariaDB.
+# Local/demo only (demo users from db/seed_demo.sql) - never for production.
+#
+# Values are interpolated from .env (see .env.example); the DB port is
+# intentionally NOT published, and the web port is bound to 127.0.0.1 only.
+
+services:
+  db:
+    image: mariadb:10.4
+    # Explicit utf8mb4 defaults so Cyrillic is correct regardless of image defaults.
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${DB_NAME:-boviid}
+      MYSQL_USER: ${DB_USER:-boviid}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    volumes:
+      - dbdata:/var/lib/mysql
+      # First start only: the MariaDB image runs these scripts after init,
+      # against MYSQL_DATABASE, in filename order (schema, dictionaries, demo users).
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./db/seed_demo.sql:/docker-entrypoint-initdb.d/03-seed-demo.sql:ro
+    healthcheck:
+      # Over TCP, not the unix socket: the socket exists during the temporary
+      # init server and would give a false "healthy".
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:-boviid}
+      DB_USER: ${DB_USER:-boviid}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      FARM_ID: ${FARM_ID:-1}
+      DEBUG: ${DEBUG:-0}
+      # Demo credentials on the login page: on for the Docker demo, off on hosting.
+      SHOW_DEMO_LOGINS: ${SHOW_DEMO_LOGINS:-1}
+
+volumes:
+  dbdata:
